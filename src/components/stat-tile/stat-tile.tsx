@@ -6,7 +6,7 @@ import { cn } from '../../lib/utils'
 /**
  * A single labeled stat — label + big value + optional hint, with a `tone` for
  * danger/warning/success coloring and a loading skeleton. Generic on purpose, moved here from
- * `metap-demo-waf/data-plane/web` (2026-09-05, `docs/features/26-waf-primitives-to-design-system.md`)
+ * `metap-demo-waf/data-plane/web` (2026-09-05)
  * — found domain-free (no field ever carries a business value) and repeated across 4 pages there.
  */
 export interface StatTileProps extends React.HTMLAttributes<HTMLDivElement> {

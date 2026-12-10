@@ -7,8 +7,7 @@ import { cn } from '../../lib/utils'
  * dependency, and reading colour from the design tokens (`hsl(var(--...)))`) means it themes with
  * everything else for free.
  *
- * Moved here from `metap-demo-waf/data-plane/web` (2026-09-05,
- * `docs/features/26-waf-primitives-to-design-system.md`) — its own doc-comment already called out
+ * Moved here from `metap-demo-waf/data-plane/web` (2026-09-05) — its own doc-comment already called out
  * "the same call `@metap/ui`'s own `BarChart` made", confirmed on read. `ariaLabel`/`emptyMessage`
  * are plain-string props with English defaults (like `BarChart.ariaLabel`), not i18n-aware —
  * unlike the original, which hardcoded 2 WAF-specific `react-i18next` keys; a caller passes its
