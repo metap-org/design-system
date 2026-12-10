@@ -4,7 +4,7 @@ import { cn } from '../../lib/utils'
 /**
  * Dashed-border "nothing here yet" placeholder — title + optional description + optional action
  * (e.g. a "Create" button). Generic on purpose, moved here from `metap-demo-waf/data-plane/web`
- * (2026-09-05, `docs/features/26-waf-primitives-to-design-system.md`) — found domain-free and
+ * (2026-09-05) — found domain-free and
  * repeated across 10 pages there. `platform-ui`'s own `GeneratedList` currently renders its empty
  * state as a bare table-cell string; it can adopt this too, not just WAF.
  */

@@ -5,8 +5,7 @@ import { cn } from '../../lib/utils'
  * Page-level title + optional description + right-aligned action slot — the layout shape a
  * screen's own header needs, wherever an app doesn't want to hand-roll it per page. Generic on
  * purpose: nothing here knows about any entity or business domain, only `title`/`description`/
- * `actions`. Moved here from `metap-demo-waf/data-plane/web` (2026-09-05,
- * `docs/features/26-waf-primitives-to-design-system.md`) — found domain-free and repeated across
+ * `actions`. Moved here from `metap-demo-waf/data-plane/web` (2026-09-05) — found domain-free and repeated across
  * 10 pages there, the same architecture gap `BarChart`'s own move here already documents.
  */
 export interface PageHeaderProps extends React.HTMLAttributes<HTMLDivElement> {

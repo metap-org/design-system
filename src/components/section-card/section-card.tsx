@@ -4,7 +4,7 @@ import { Card, CardContent } from '../card'
 /**
  * A `Card` with a title/description/actions header row above `children` — the layout shape most
  * "one block of content on a page" sections need. Generic on purpose, moved here from
- * `metap-demo-waf/data-plane/web` (2026-09-05, `docs/features/26-waf-primitives-to-design-system.md`)
+ * `metap-demo-waf/data-plane/web` (2026-09-05)
  * — found domain-free and repeated across 12 pages there.
  */
 export interface SectionCardProps extends React.HTMLAttributes<HTMLDivElement> {
