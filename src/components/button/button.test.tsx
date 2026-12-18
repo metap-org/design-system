@@ -37,6 +37,20 @@ describe('Button', () => {
     expect(screen.getByRole('button')).toHaveClass('h-11')
   })
 
+  it('applies link variant with the inline size', () => {
+    render(
+      <Button variant="link" size="inline">
+        Link
+      </Button>
+    )
+    expect(screen.getByRole('button')).toHaveClass('text-primary', 'h-auto', 'p-0')
+  })
+
+  it('applies xs size class', () => {
+    render(<Button size="xs">Compact</Button>)
+    expect(screen.getByRole('button')).toHaveClass('h-6')
+  })
+
   it('calls onClick handler', async () => {
     const handleClick = vi.fn()
     render(<Button onClick={handleClick}>Click</Button>)

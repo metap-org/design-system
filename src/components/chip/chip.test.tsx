@@ -47,6 +47,11 @@ describe('Chip', () => {
     expect(handleClose).toHaveBeenCalledOnce()
   })
 
+  it('names the close button with closeLabel', () => {
+    render(<Chip label="a" onClose={() => {}} closeLabel="Gỡ a" />)
+    expect(screen.getByRole('button', { name: 'Gỡ a' })).toBeInTheDocument()
+  })
+
   it('merges custom className', () => {
     const { container } = render(<Chip label="Tag" className="custom-class" />)
     expect(container.firstChild).toHaveClass('custom-class')

@@ -1,6 +1,7 @@
 export { Button, buttonVariants, type ButtonProps } from './components/button'
 export { ButtonGroup, type ButtonGroupProps } from './components/button-group'
 export { TreeItem, type TreeItemProps } from './components/tree-item'
+export { SelectableItem, type SelectableItemProps } from './components/selectable-item'
 export { BarChart, type BarChartDatum, type BarChartProps } from './components/bar-chart'
 export {
   FileUpload,
