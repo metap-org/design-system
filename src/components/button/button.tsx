@@ -13,12 +13,18 @@ export const buttonVariants = cva(
         outline:
           'border border-input bg-background shadow-xs hover:border-muted-foreground/40 hover:bg-accent hover:text-accent-foreground',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
+        /** Text that acts: inline in a sentence or a table cell. Pair with `size="inline"`. */
+        link: 'text-primary underline-offset-4 hover:underline',
         destructive:
           'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 hover:shadow-md',
       },
       size: {
         default: 'h-10 px-md py-sm',
         sm: 'h-9 px-sm',
+        /** Dense controls inside a row or a matrix cell: a compact ghost trigger. */
+        xs: 'h-6 px-1 text-xs',
+        /** No box of its own: sits in the line of text (`variant="link"`). */
+        inline: 'h-auto p-0 text-xs',
         lg: 'h-11 px-lg',
       },
     },

@@ -22,10 +22,12 @@ export interface ChipProps
     VariantProps<typeof chipVariants> {
   label: string
   onClose?: () => void
+  /** Accessible name of the close button (localised by the caller); defaults to `Remove <label>`. */
+  closeLabel?: string
 }
 
 export const Chip = React.forwardRef<HTMLSpanElement, ChipProps>(
-  ({ className, variant, label, onClose, ...props }, ref) => (
+  ({ className, variant, label, onClose, closeLabel, ...props }, ref) => (
     <span
       ref={ref}
       className={cn(chipVariants({ variant }), className)}
@@ -37,7 +39,7 @@ export const Chip = React.forwardRef<HTMLSpanElement, ChipProps>(
           type="button"
           onClick={e => { e.stopPropagation(); onClose?.() }}
           className="ml-0.5 inline-flex items-center justify-center rounded-full p-0.5 opacity-70 hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          aria-label={`Remove ${label}`}
+          aria-label={closeLabel ?? `Remove ${label}`}
         >
           <svg
             className="h-3 w-3"
