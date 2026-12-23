@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import * as React from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -47,6 +48,28 @@ describe('NumberInput', () => {
     render(<NumberInput label="Số lượng" value={3} onChange={handleChange} />)
     await userEvent.click(screen.getByRole('button', { name: 'Tăng' }))
     expect(handleChange).toHaveBeenCalledWith(4)
+  })
+
+  it('can be emptied in controlled mode', async () => {
+    function Price() {
+      const [value, setValue] = useState<number | undefined>(5)
+      return (
+        <NumberInput
+          label="Price"
+          value={value}
+          onChange={setValue}
+          onClear={() => setValue(undefined)}
+        />
+      )
+    }
+    render(<Price />)
+    const input = screen.getByLabelText('Price')
+    await userEvent.type(input, '2')
+    expect(input).toHaveValue(52)
+    await userEvent.clear(input)
+    expect(input).toHaveValue(null)
+    await userEvent.type(input, '7')
+    expect(input).toHaveValue(7)
   })
 
   it('does not change its own displayed value in controlled mode until the prop updates', async () => {

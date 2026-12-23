@@ -9,6 +9,8 @@ export interface NumberInputProps
   value?: number
   defaultValue?: number
   onChange?: (value: number) => void
+  /** The person emptied the input. A controlled input needs it, to set `value` to nothing. */
+  onClear?: () => void
   min?: number
   max?: number
   step?: number
@@ -16,7 +18,7 @@ export interface NumberInputProps
 
 export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
   (
-    { className, label, error, helperText, value, defaultValue, onChange, min, max, step = 1, id, disabled, ...props },
+    { className, label, error, helperText, value, defaultValue, onChange, onClear, min, max, step = 1, id, disabled, ...props },
     ref
   ) => {
     const isControlled = value !== undefined
@@ -43,7 +45,8 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       const raw = e.target.value
       if (raw === '') {
-        if (!isControlled) setInternalValue(undefined)
+        setInternalValue(undefined)
+        onClear?.()
         return
       }
       const parsed = Number(raw)
