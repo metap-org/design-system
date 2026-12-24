@@ -2,6 +2,11 @@
   "name": "@metap/ui",
   "version": "0.1.0",
   "description": "Shared React component library",
+  "license": "Apache-2.0",
+  "repository": "github:metap-org/design-system",
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -29,6 +34,7 @@
     "build": "pnpm tokens:generate && tsup && pnpm build:types && pnpm build:css",
     "build:types": "tsc -p tsconfig.build.json",
     "build:css": "tailwindcss -i ./src/styles/globals.css -o ./dist/style.css --minify",
+    "prepack": "pnpm build",
     "dev": "tsup --watch",
     "test": "vitest",
     "test:run": "vitest run",
