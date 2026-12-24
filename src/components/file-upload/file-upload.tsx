@@ -190,9 +190,7 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
               e.currentTarget.value = ''
             }}
           />
-          <span className="text-sm text-foreground">
-            {dragging ? dropPrompt : prompt}
-          </span>
+          <span className="text-sm text-foreground">{dragging ? dropPrompt : prompt}</span>
           {(accept || maxSize != null) && (
             <span className="text-xs text-muted-foreground">
               {[accept, maxSize != null ? `up to ${formatBytes(maxSize)}` : null]
