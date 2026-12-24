@@ -81,6 +81,33 @@ describe('Autocomplete', () => {
     expect(await screen.findByRole('option', { name: 'Remote result' })).toBeInTheDocument()
   })
 
+  it('shows the name of a value that is there from the start, and offers all options', async () => {
+    render(<Autocomplete options={OPTIONS} value="banana" />)
+    expect(screen.getByRole('combobox')).toHaveValue('Banana')
+    await userEvent.click(screen.getByRole('combobox'))
+    expect(await screen.findByRole('option', { name: 'Apple' })).toBeInTheDocument()
+  })
+
+  it('follows the value and options that come later', () => {
+    const { rerender } = render(<Autocomplete options={[]} value="banana" />)
+    expect(screen.getByRole('combobox')).toHaveValue('')
+    rerender(<Autocomplete options={OPTIONS} value="banana" />)
+    expect(screen.getByRole('combobox')).toHaveValue('Banana')
+    rerender(<Autocomplete options={OPTIONS} value="apple" />)
+    expect(screen.getByRole('combobox')).toHaveValue('Apple')
+    rerender(<Autocomplete options={OPTIONS} />)
+    expect(screen.getByRole('combobox')).toHaveValue('')
+  })
+
+  it('keeps what is typed when the parent renders again with new options', async () => {
+    const { rerender } = render(<Autocomplete options={[...OPTIONS]} value="apple" />)
+    const input = screen.getByRole('combobox')
+    await userEvent.clear(input)
+    await userEvent.type(input, 'ban')
+    rerender(<Autocomplete options={[...OPTIONS]} value="apple" />)
+    expect(input).toHaveValue('ban')
+  })
+
   it('shows error message with role="alert"', () => {
     render(<Autocomplete error="Required" />)
     expect(screen.getByRole('alert')).toHaveTextContent('Required')

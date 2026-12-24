@@ -59,7 +59,15 @@ export const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps
     const listboxId = `${inputId}-listbox`
     const descId = `${inputId}-desc`
 
-    const [internalInput, setInternalInput] = React.useState('')
+    // The name of the chosen option. It shows in the field, also when the value was there from the start.
+    const chosen = value ? staticOptions.find(o => o.value === value)?.label : undefined
+    const [internalInput, setInternalInput] = React.useState(chosen ?? '')
+    const shownFor = React.useRef(chosen)
+    React.useEffect(() => {
+      if (shownFor.current === chosen) return
+      shownFor.current = chosen
+      setInternalInput(chosen ?? '')
+    }, [chosen])
     const inputVal = controlledInput !== undefined ? controlledInput : internalInput
 
     const setInputVal = (v: string) => {
@@ -91,12 +99,12 @@ export const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps
         }, 300)
         return () => clearTimeout(timer)
       } else {
-        const filtered = staticOptions.filter(o =>
-          o.label.toLowerCase().includes(inputVal.toLowerCase())
-        )
+        // The name of what is chosen is no search: all options stay on offer.
+        const query = inputVal === chosen ? '' : inputVal.toLowerCase()
+        const filtered = staticOptions.filter(o => o.label.toLowerCase().includes(query))
         setFilteredOptions(filtered)
       }
-    }, [inputVal, onSearch, staticOptions])
+    }, [inputVal, chosen, onSearch, staticOptions])
 
     const handleSelect = (option: AutocompleteOption) => {
       if (option.disabled) return
