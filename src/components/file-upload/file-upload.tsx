@@ -44,6 +44,12 @@ export interface FileUploadProps extends Omit<
    *  (`error` below is display-only, not settable) — use this if the app wants to log/report
    *  rejections too, not to render its own message. */
   onFileRejected?: (rejection: FileRejection) => void
+  /** What the empty area says. The default is English, so an app in another language sets it. */
+  prompt?: string
+  /** What it says while files are dragged over it. */
+  dropPrompt?: string
+  /** The inline message about refused files, for an app in another language. */
+  rejectionText?: (rejections: FileRejection[]) => string
 }
 
 function matchesAccept(file: File, accept?: string): boolean {
@@ -93,6 +99,9 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
       value,
       onFilesChange,
       onFileRejected,
+      prompt = 'Click or drag files here to upload',
+      dropPrompt = 'Drop files here',
+      rejectionText = rejectionMessage,
       ...props
     },
     ref
@@ -116,7 +125,7 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
         }
       }
       rejections.forEach((r) => onFileRejected?.(r))
-      setError(rejections.length > 0 ? rejectionMessage(rejections) : null)
+      setError(rejections.length > 0 ? rejectionText(rejections) : null)
       if (accepted.length === 0) return
       const next = multiple ? [...(value ?? []), ...accepted] : accepted.slice(0, 1)
       onFilesChange?.(next)
@@ -181,9 +190,7 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
               e.currentTarget.value = ''
             }}
           />
-          <span className="text-sm text-foreground">
-            {dragging ? 'Drop files here' : 'Click or drag files here to upload'}
-          </span>
+          <span className="text-sm text-foreground">{dragging ? dropPrompt : prompt}</span>
           {(accept || maxSize != null) && (
             <span className="text-xs text-muted-foreground">
               {[accept, maxSize != null ? `up to ${formatBytes(maxSize)}` : null]

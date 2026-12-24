@@ -122,4 +122,21 @@ describe('FileUpload', () => {
     render(<FileUpload ref={ref} />)
     expect(ref.current).toHaveAttribute('role', 'button')
   })
+
+  it('says everything in the language of the app', () => {
+    render(
+      <FileUpload
+        accept=".csv"
+        prompt="Chọn file"
+        dropPrompt="Thả vào đây"
+        rejectionText={([one]) => `Không nhận ${one.file.name}`}
+      />
+    )
+    const dropzone = screen.getByRole('button')
+    expect(dropzone).toHaveTextContent('Chọn file')
+    fireEvent.dragOver(dropzone)
+    expect(dropzone).toHaveTextContent('Thả vào đây')
+    fireEvent.drop(dropzone, { dataTransfer: { files: [makeFile('x.txt', 5)] } })
+    expect(screen.getByRole('alert')).toHaveTextContent('Không nhận x.txt')
+  })
 })
