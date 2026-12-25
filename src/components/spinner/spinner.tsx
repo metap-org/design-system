@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
+import { useUiTexts } from '../../lib/texts'
 import { cn } from '../../lib/utils'
 
 const spinnerVariants = cva('animate-spin text-muted-foreground', {
@@ -16,12 +17,14 @@ const spinnerVariants = cva('animate-spin text-muted-foreground', {
 export interface SpinnerProps
   extends React.SVGAttributes<SVGSVGElement>,
     VariantProps<typeof spinnerVariants> {
-  /** Text announced to screen readers while loading — defaults to Vietnamese "Đang tải...". */
+  /** Text announced to screen readers while loading — that of `UiTextsProvider` when not given. */
   label?: string
 }
 
 export const Spinner = React.forwardRef<SVGSVGElement, SpinnerProps>(
-  ({ className, size, label = 'Đang tải...', ...props }, ref) => (
+  ({ className, size, label, ...props }, ref) => {
+    const { loading } = useUiTexts()
+    return (
     <span role="status">
       <svg
         ref={ref}
@@ -37,8 +40,9 @@ export const Spinner = React.forwardRef<SVGSVGElement, SpinnerProps>(
           d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4Z"
         />
       </svg>
-      <span className="sr-only">{label}</span>
+      <span className="sr-only">{label ?? loading}</span>
     </span>
-  )
+    )
+  }
 )
 Spinner.displayName = 'Spinner'

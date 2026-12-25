@@ -11,6 +11,7 @@ Bản đầu tiên có số phiên bản để nơi khác ghim. So với những
 - `Slider`, `ColorInput`, `FileButton`, `NativeSelect`, `CommitInput`, `ColumnChart`, `PageHeader`.
 - `density="compact"` cho `Input` và `Checkbox`; `pressed` cho `Button` và `IconButton`; `variant="tile"` cho `SelectableItem`.
 - `FileUpload` nhận chữ đã dịch.
+- `UiTextsProvider`: đổi ngôn ngữ của những chữ component tự có (nút đóng, tăng, giảm, chuyển trang, đang tải). Không dùng thì vẫn là tiếng Việt như cũ.
 
 ### Đổi
 

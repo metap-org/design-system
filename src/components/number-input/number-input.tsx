@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useUiTexts } from '../../lib/texts'
 import { cn } from '../../lib/utils'
 
 export interface NumberInputProps
@@ -21,6 +22,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
     { className, label, error, helperText, value, defaultValue, onChange, onClear, min, max, step = 1, id, disabled, ...props },
     ref
   ) => {
+    const texts = useUiTexts()
     const isControlled = value !== undefined
     const [internalValue, setInternalValue] = React.useState<number | undefined>(defaultValue)
     const currentValue = isControlled ? value : internalValue
@@ -93,7 +95,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
             <button
               type="button"
               tabIndex={-1}
-              aria-label="Tăng"
+              aria-label={texts.increase}
               disabled={disabled || atMax}
               onClick={() => commit((currentValue ?? 0) + step)}
               className="flex h-4 w-6 items-center justify-center text-muted-foreground hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
@@ -105,7 +107,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
             <button
               type="button"
               tabIndex={-1}
-              aria-label="Giảm"
+              aria-label={texts.decrease}
               disabled={disabled || atMin}
               onClick={() => commit((currentValue ?? 0) - step)}
               className="flex h-4 w-6 items-center justify-center text-muted-foreground hover:text-foreground disabled:pointer-events-none disabled:opacity-50"

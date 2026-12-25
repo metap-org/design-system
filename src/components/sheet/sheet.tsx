@@ -1,6 +1,7 @@
 import * as React from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { cva, type VariantProps } from 'class-variance-authority'
+import { useUiTexts } from '../../lib/texts'
 import { cn } from '../../lib/utils'
 
 // Sheet = a Dialog styled as a slide-in side panel — same @radix-ui/react-dialog
@@ -45,6 +46,27 @@ export interface SheetContentProps
     React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
     VariantProps<typeof sheetContentVariants> {}
 
+function CloseButton() {
+  const { close } = useUiTexts()
+  return (
+    <DialogPrimitive.Close
+      className="absolute right-md top-md rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30"
+      aria-label={close}
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </DialogPrimitive.Close>
+  )
+}
+
 export const SheetContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   SheetContentProps
@@ -57,21 +79,7 @@ export const SheetContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close
-        className="absolute right-md top-md rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30"
-        aria-label="Đóng"
-      >
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path d="M18 6 6 18M6 6l12 12" />
-        </svg>
-      </DialogPrimitive.Close>
+      <CloseButton />
     </DialogPrimitive.Content>
   </SheetPortal>
 ))
