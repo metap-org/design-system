@@ -42,8 +42,8 @@ export const stepperItemVariants = cva(
   {
     variants: {
       variant: {
-        current: 'border-transparent bg-primary text-primary-foreground',
-        terminal: 'border-2 border-foreground bg-background text-foreground',
+        current: 'border-primary/30 bg-primary/10 text-primary',
+        terminal: 'border-border bg-background text-muted-foreground',
         default: 'border-border bg-muted text-muted-foreground',
       },
     },
@@ -75,7 +75,7 @@ export const StepperConnector = ({ className, ...props }: StepperConnectorProps)
   <div
     role="presentation"
     aria-hidden="true"
-    className={cn('mt-3.5 flex w-4 flex-shrink-0 items-center sm:w-6', className)}
+    className={cn('flex h-6 w-4 flex-shrink-0 items-center sm:w-6', className)}
     {...props}
   >
     <svg viewBox="0 0 24 24" fill="none" className="w-full">

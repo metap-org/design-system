@@ -213,7 +213,7 @@ export const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps
             onFocus={() => setOpen(true)}
             onKeyDown={handleKeyDown}
             className={cn(
-              'flex h-10 w-full rounded-md border border-input bg-background px-md py-sm text-sm text-foreground',
+              'flex h-9 w-full rounded-md border border-input bg-background px-sm py-1.5 text-sm text-foreground',
               value ? 'pr-9' : '',
               'placeholder:text-muted-foreground',
               'transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30',
@@ -264,7 +264,7 @@ export const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps
                   }}
                   onMouseEnter={() => !option.disabled && setActiveIndex(index)}
                   className={cn(
-                    'cursor-pointer px-md py-sm text-popover-foreground transition-colors',
+                    'cursor-pointer px-sm py-1.5 text-popover-foreground transition-colors',
                     index === activeIndex && !option.disabled && 'bg-accent text-accent-foreground',
                     option.value === value && 'font-medium',
                     option.disabled && 'cursor-not-allowed opacity-50'
@@ -276,7 +276,7 @@ export const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps
             </ul>
           )}
           {(showLoading || showNoResults) && (
-            <div className="absolute z-50 mt-1 w-full rounded-md border border-border bg-popover px-md py-sm text-sm text-muted-foreground shadow-md">
+            <div className="absolute z-50 mt-1 w-full rounded-md border border-border bg-popover px-sm py-1.5 text-sm text-muted-foreground shadow-md">
               {showLoading ? 'Loading...' : 'No results found'}
             </div>
           )}

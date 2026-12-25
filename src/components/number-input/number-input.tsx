@@ -79,7 +79,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
             disabled={disabled}
             aria-describedby={error || helperText ? descId : undefined}
             className={cn(
-              'flex h-10 w-full rounded-md border border-input bg-background px-md py-sm pr-9 text-sm text-foreground',
+              'flex h-9 w-full rounded-md border border-input bg-background px-sm py-1.5 pr-9 text-sm text-foreground',
               'placeholder:text-muted-foreground',
               'transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30',
               'disabled:cursor-not-allowed disabled:opacity-50',

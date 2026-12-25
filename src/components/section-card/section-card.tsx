@@ -21,7 +21,7 @@ export const SectionCard = React.forwardRef<HTMLDivElement, SectionCardProps>(
         <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold">{title}</h2>
-            {description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
+            {description ? <p className="mt-0.5 text-xs text-muted-foreground">{description}</p> : null}
           </div>
           {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
         </div>

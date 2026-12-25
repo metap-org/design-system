@@ -16,7 +16,7 @@ export const tagVariants = cva(
         green: 'border-success/20 bg-success/10 text-success',
         yellow: 'border-warning/40 bg-warning/15 text-warning-foreground',
         red: 'border-destructive/20 bg-destructive/10 text-destructive',
-        purple: 'border-chart-2/20 bg-chart-2/10 text-chart-2',
+        purple: 'border-chart-5/20 bg-chart-5/10 text-chart-5',
       },
     },
     defaultVariants: { color: 'gray' },

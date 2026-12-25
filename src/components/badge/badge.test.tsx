@@ -48,8 +48,8 @@ describe('Badge', () => {
       </>
     )
     expect(container.children[0]).toHaveClass('bg-info')
-    expect(container.children[1]).toHaveClass('text-success', 'bg-success/10')
-    expect(container.children[2]).toHaveClass('text-destructive', 'bg-destructive/10')
+    expect(container.children[1]).toHaveClass('text-success-ink', 'bg-success/10')
+    expect(container.children[2]).toHaveClass('text-destructive-ink', 'bg-destructive/10')
   })
 
   it('is not interactive by default (renders as a span, no button role)', () => {

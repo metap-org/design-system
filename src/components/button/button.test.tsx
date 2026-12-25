@@ -29,12 +29,12 @@ describe('Button', () => {
 
   it('applies sm size class', () => {
     render(<Button size="sm">Small</Button>)
-    expect(screen.getByRole('button')).toHaveClass('h-9')
+    expect(screen.getByRole('button')).toHaveClass('h-8')
   })
 
   it('applies lg size class', () => {
     render(<Button size="lg">Large</Button>)
-    expect(screen.getByRole('button')).toHaveClass('h-11')
+    expect(screen.getByRole('button')).toHaveClass('h-10')
   })
 
   it('applies link variant with the inline size', () => {

@@ -24,22 +24,22 @@ describe('IconButton', () => {
   it('applies default size square classes', () => {
     render(<IconButton icon={<Icon />} aria-label="Close" />)
     const btn = screen.getByRole('button')
-    expect(btn).toHaveClass('h-10')
-    expect(btn).toHaveClass('w-10')
+    expect(btn).toHaveClass('h-9')
+    expect(btn).toHaveClass('w-9')
   })
 
   it('applies sm size square classes', () => {
     render(<IconButton icon={<Icon />} aria-label="Close" size="sm" />)
     const btn = screen.getByRole('button')
-    expect(btn).toHaveClass('h-9')
-    expect(btn).toHaveClass('w-9')
+    expect(btn).toHaveClass('h-8')
+    expect(btn).toHaveClass('w-8')
   })
 
   it('applies lg size square classes', () => {
     render(<IconButton icon={<Icon />} aria-label="Close" size="lg" />)
     const btn = screen.getByRole('button')
-    expect(btn).toHaveClass('h-11')
-    expect(btn).toHaveClass('w-11')
+    expect(btn).toHaveClass('h-10')
+    expect(btn).toHaveClass('w-10')
   })
 
   it('applies outline variant classes', () => {

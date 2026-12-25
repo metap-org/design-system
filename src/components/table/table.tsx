@@ -18,7 +18,7 @@ export const TableHeader = React.forwardRef<HTMLTableSectionElement, TableHeader
   ({ className, ...props }, ref) => (
     <thead
       ref={ref}
-      className={cn('bg-muted/40 [&_tr]:border-b [&_tr]:border-border', className)}
+      className={cn('[&_tr]:border-b [&_tr]:hover:bg-transparent [&_tr]:border-border', className)}
       {...props}
     />
   )
@@ -54,7 +54,7 @@ export const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
     <tr
       ref={ref}
       className={cn(
-        'border-b border-border transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted',
+        'border-b border-border transition-colors hover:bg-muted/40 data-[state=selected]:bg-muted',
         className
       )}
       {...props}
@@ -70,7 +70,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
     <th
       ref={ref}
       className={cn(
-        'h-10 px-md text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0',
+        'h-9 whitespace-nowrap px-sm text-left align-middle text-xs font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0',
         className
       )}
       {...props}
@@ -85,7 +85,7 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
   ({ className, ...props }, ref) => (
     <td
       ref={ref}
-      className={cn('p-md align-middle [&:has([role=checkbox])]:pr-0', className)}
+      className={cn('px-sm py-2 align-middle tabular-nums [&:has([role=checkbox])]:pr-0', className)}
       {...props}
     />
   )

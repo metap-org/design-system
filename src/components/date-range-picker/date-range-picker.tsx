@@ -100,7 +100,7 @@ export const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePick
             aria-describedby={error || helperText ? descId : undefined}
             onClick={() => setOpen(prev => !prev)}
             className={cn(
-              'flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-md py-sm text-sm',
+              'flex h-9 w-full items-center justify-between rounded-md border border-input bg-background px-sm py-1.5 text-sm',
               'transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30',
               'disabled:cursor-not-allowed disabled:opacity-50',
               !formatted && 'text-muted-foreground',
