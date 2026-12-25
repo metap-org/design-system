@@ -13,6 +13,8 @@ export interface CheckboxProps {
   disabled?: boolean
   id?: string
   className?: string
+  /** `compact` puts the label closer, for panels. */
+  density?: 'default' | 'compact'
 }
 
 export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
@@ -26,6 +28,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       indeterminate,
       disabled,
       id,
+      density = 'default',
     },
     ref
   ) => {
@@ -42,7 +45,9 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
     }, [indeterminate])
 
     return (
-      <div className={cn('flex items-center gap-sm', className)}>
+      <div
+        className={cn('flex items-center', density === 'compact' ? 'gap-1.5' : 'gap-sm', className)}
+      >
         <div className="relative h-4 w-4 shrink-0">
           <input
             ref={innerRef}

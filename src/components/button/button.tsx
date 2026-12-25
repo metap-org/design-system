@@ -15,8 +15,7 @@ export const buttonVariants = cva(
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         /** Text that acts: inline in a sentence or a table cell. Pair with `size="inline"`. */
         link: 'text-primary underline-offset-4 hover:underline',
-        destructive:
-          'bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90',
+        destructive: 'bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90',
       },
       size: {
         default: 'h-9 px-md',
@@ -41,6 +40,8 @@ export interface ButtonProps
    *  `<Spinner size="sm" className="mr-2" /> + disabled` pattern hand-repeated at call sites
    *  before this prop existed (see docs/component-status.md's Button row). */
   loading?: boolean
+  /** For a button that stays on or off. Leave it out for one that only acts. */
+  pressed?: boolean
   /** Renders `buttonVariants` styling onto the single child element instead of a `<button>` —
    *  the shadcn/ui `asChild` convention, via Radix's `Slot`. Fixes the gap noted in
    *  `platform-ui/README.md`: no polymorphism equivalent to Mantine's `component={Link}`, so
@@ -52,7 +53,17 @@ export interface ButtonProps
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    { className, variant, size, loading = false, asChild = false, disabled, children, ...props },
+    {
+      className,
+      variant,
+      size,
+      loading = false,
+      asChild = false,
+      pressed,
+      disabled,
+      children,
+      ...props
+    },
     ref
   ) => {
     if (asChild) {
@@ -65,7 +76,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         ref={ref}
-        className={cn(buttonVariants({ variant, size, className }))}
+        aria-pressed={pressed}
+        className={cn(
+          buttonVariants({ variant, size }),
+          pressed &&
+            'border-primary bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary',
+          className
+        )}
         disabled={disabled || loading}
         aria-busy={loading || undefined}
         {...props}
