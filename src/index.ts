@@ -1,3 +1,4 @@
+export { UiTextsProvider, useUiTexts, type UiTexts } from './lib/texts'
 export { Button, buttonVariants, type ButtonProps } from './components/button'
 export { ButtonGroup, type ButtonGroupProps } from './components/button-group'
 export { TreeItem, type TreeItemProps } from './components/tree-item'

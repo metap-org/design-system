@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { useUiTexts } from '../../lib/texts'
 import { cn } from '../../lib/utils'
 
 function getPageList(page: number, totalPages: number, siblingCount: number): (number | 'ellipsis')[] {
@@ -29,13 +30,14 @@ export interface PaginationProps extends React.ComponentPropsWithoutRef<'nav'> {
   onPageChange: (page: number) => void
   /** Page numbers shown on each side of the current page. Default 1. */
   siblingCount?: number
-  /** Visible text of the previous/next buttons. Defaults to Vietnamese (this system's default locale). */
+  /** Visible text of the previous/next buttons. Default to those of `UiTextsProvider`. */
   previousLabel?: string
   nextLabel?: string
 }
 
 export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
-  ({ className, page, totalPages, onPageChange, siblingCount = 1, previousLabel = 'Trước', nextLabel = 'Sau', ...props }, ref) => {
+  ({ className, page, totalPages, onPageChange, siblingCount = 1, previousLabel, nextLabel, ...props }, ref) => {
+    const texts = useUiTexts()
     const pages = getPageList(page, totalPages, siblingCount)
 
     const goTo = (target: number) => {
@@ -46,12 +48,12 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
       <nav ref={ref} aria-label="pagination" className={cn('flex items-center gap-1', className)} {...props}>
         <button
           type="button"
-          aria-label="Trang trước"
+          aria-label={texts.previousPage}
           disabled={page <= 1}
           onClick={() => goTo(page - 1)}
           className="inline-flex h-8 items-center rounded-md px-sm text-sm transition-colors hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50"
         >
-          {previousLabel}
+          {previousLabel ?? texts.previous}
         </button>
         {pages.map((p, i) =>
           p === 'ellipsis' ? (
@@ -75,12 +77,12 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
         )}
         <button
           type="button"
-          aria-label="Trang sau"
+          aria-label={texts.nextPage}
           disabled={page >= totalPages}
           onClick={() => goTo(page + 1)}
           className="inline-flex h-8 items-center rounded-md px-sm text-sm transition-colors hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50"
         >
-          {nextLabel}
+          {nextLabel ?? texts.next}
         </button>
       </nav>
     )
