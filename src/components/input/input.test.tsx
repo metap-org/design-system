@@ -66,4 +66,10 @@ describe('Input', () => {
     render(<Input ref={ref} />)
     expect(ref.current?.tagName).toBe('INPUT')
   })
+
+  it('is lower when it is compact, and keeps room for an adornment', () => {
+    render(<Input density="compact" aria-label="Width" endAdornment="mm" />)
+    expect(screen.getByLabelText('Width')).toHaveClass('h-8', 'pl-2', 'pr-9')
+    expect(screen.getByLabelText('Width')).not.toHaveClass('h-9')
+  })
 })

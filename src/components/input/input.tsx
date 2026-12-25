@@ -7,10 +7,25 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   helperText?: string
   startAdornment?: React.ReactNode
   endAdornment?: React.ReactNode
+  /** `compact` is 32 pixels high, for panels and tables. */
+  density?: 'default' | 'compact'
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, helperText, startAdornment, endAdornment, id, ...props }, ref) => {
+  (
+    {
+      className,
+      label,
+      error,
+      helperText,
+      startAdornment,
+      endAdornment,
+      density = 'default',
+      id,
+      ...props
+    },
+    ref
+  ) => {
     const generatedId = React.useId()
     const inputId = id ?? generatedId
     const descId = `${inputId}-desc`
@@ -38,8 +53,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               'shadow-xs transition-[border-color,box-shadow] duration-150 hover:border-muted-foreground/40',
               'focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30',
               'disabled:cursor-not-allowed disabled:opacity-50',
-              startAdornment ? 'pl-9' : 'pl-sm',
-              endAdornment ? 'pr-9' : 'pr-sm',
+              startAdornment ? 'pl-9' : density === 'compact' ? 'pl-2' : 'pl-sm',
+              endAdornment ? 'pr-9' : density === 'compact' ? 'pr-2' : 'pr-sm',
+              density === 'compact' && 'h-8 py-1',
               error &&
                 'border-destructive focus-visible:border-destructive focus-visible:ring-destructive/30',
               className

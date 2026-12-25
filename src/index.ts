@@ -10,6 +10,20 @@ export {
   type FileRejectionReason,
 } from './components/file-upload'
 export { IconButton, type IconButtonProps } from './components/icon-button'
+export { FileButton, type FileButtonProps } from './components/file-button'
+export { Slider, type SliderProps } from './components/slider'
+export { ColorInput, type ColorInputProps } from './components/color-input'
+export {
+  NativeSelect,
+  type NativeSelectOption,
+  type NativeSelectProps,
+} from './components/native-select'
+export { CommitInput, type CommitInputProps } from './components/commit-input'
+export {
+  ColumnChart,
+  type ColumnChartDatum,
+  type ColumnChartProps,
+} from './components/column-chart'
 export { Label, type LabelProps } from './components/label'
 export { Textarea, type TextareaProps } from './components/textarea'
 export {
@@ -208,11 +222,7 @@ export {
   type SettingsRowProps,
 } from './components/settings-section'
 export { StickyActionBar, type StickyActionBarProps } from './components/sticky-action-bar'
-export {
-  TimeSeries,
-  type TimeSeriesPoint,
-  type TimeSeriesProps,
-} from './components/time-series'
+export { TimeSeries, type TimeSeriesPoint, type TimeSeriesProps } from './components/time-series'
 export {
   Sidebar,
   SidebarHeader,
