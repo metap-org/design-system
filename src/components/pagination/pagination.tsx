@@ -49,13 +49,13 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
           aria-label="Trang trước"
           disabled={page <= 1}
           onClick={() => goTo(page - 1)}
-          className="inline-flex h-9 items-center rounded-md px-sm text-sm transition-colors hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50"
+          className="inline-flex h-8 items-center rounded-md px-sm text-sm transition-colors hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50"
         >
           {previousLabel}
         </button>
         {pages.map((p, i) =>
           p === 'ellipsis' ? (
-            <span key={`ellipsis-${i}`} aria-hidden="true" className="flex h-9 w-9 items-center justify-center text-muted-foreground">
+            <span key={`ellipsis-${i}`} aria-hidden="true" className="flex h-8 w-8 items-center justify-center text-muted-foreground">
               …
             </span>
           ) : (
@@ -65,8 +65,8 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
               aria-current={p === page ? 'page' : undefined}
               onClick={() => goTo(p)}
               className={cn(
-                'inline-flex h-9 w-9 items-center justify-center rounded-md text-sm transition-colors hover:bg-accent hover:text-accent-foreground',
-                p === page && 'bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground'
+                'inline-flex h-8 w-8 items-center justify-center rounded-md text-sm transition-colors hover:bg-accent hover:text-accent-foreground',
+                p === page && 'bg-accent font-medium text-accent-foreground'
               )}
             >
               {p}
@@ -78,7 +78,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
           aria-label="Trang sau"
           disabled={page >= totalPages}
           onClick={() => goTo(page + 1)}
-          className="inline-flex h-9 items-center rounded-md px-sm text-sm transition-colors hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50"
+          className="inline-flex h-8 items-center rounded-md px-sm text-sm transition-colors hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50"
         >
           {nextLabel}
         </button>

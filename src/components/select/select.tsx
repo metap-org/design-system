@@ -40,7 +40,7 @@ export interface SelectProps extends Omit<
 
 const triggerClasses = (error: string | undefined, className: string | undefined) =>
   cn(
-    'flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-md py-sm text-sm',
+    'flex h-9 w-full items-center justify-between rounded-md border border-input bg-background px-sm py-1.5 text-sm',
     'shadow-xs transition-[border-color,box-shadow] duration-150 hover:border-muted-foreground/40',
     'focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30',
     'disabled:cursor-not-allowed disabled:opacity-50',
@@ -189,7 +189,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                       value={toItemValue(option.value)}
                       disabled={option.disabled}
                       className={cn(
-                        'relative flex cursor-pointer select-none items-center rounded-sm px-md py-sm text-sm outline-none',
+                        'relative flex cursor-pointer select-none items-center rounded-sm px-sm py-1.5 text-sm outline-none',
                         'data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground',
                         'data-[state=checked]:font-medium',
                         'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50'

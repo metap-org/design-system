@@ -5,27 +5,27 @@ import { cn } from '../../lib/utils'
 import { Spinner } from '../spinner/spinner'
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-md text-sm font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-out active:translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-sm font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-out active:translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 hover:shadow-md',
+        default: 'bg-primary text-primary-foreground shadow-xs hover:bg-primary/90',
         outline:
           'border border-input bg-background shadow-xs hover:border-muted-foreground/40 hover:bg-accent hover:text-accent-foreground',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         /** Text that acts: inline in a sentence or a table cell. Pair with `size="inline"`. */
         link: 'text-primary underline-offset-4 hover:underline',
         destructive:
-          'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 hover:shadow-md',
+          'bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90',
       },
       size: {
-        default: 'h-10 px-md py-sm',
-        sm: 'h-9 px-sm',
+        default: 'h-9 px-md',
+        sm: 'h-8 px-sm',
         /** Dense controls inside a row or a matrix cell: a compact ghost trigger. */
         xs: 'h-6 px-1 text-xs',
         /** No box of its own: sits in the line of text (`variant="link"`). */
         inline: 'h-auto p-0 text-xs',
-        lg: 'h-11 px-lg',
+        lg: 'h-10 px-lg',
       },
     },
     defaultVariants: {
@@ -70,7 +70,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         aria-busy={loading || undefined}
         {...props}
       >
-        {loading ? <Spinner size="sm" className="mr-2" label="" /> : null}
+        {loading ? <Spinner size="sm" label="" /> : null}
         {children}
       </button>
     )

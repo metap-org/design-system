@@ -6,9 +6,10 @@ import { buttonVariants } from '../button/button'
 const iconButtonSizeVariants = cva('inline-flex shrink-0 items-center justify-center', {
   variants: {
     size: {
-      sm: 'h-9 w-9',
-      default: 'h-10 w-10',
-      lg: 'h-11 w-11',
+      xs: 'h-7 w-7',
+      sm: 'h-8 w-8',
+      default: 'h-9 w-9',
+      lg: 'h-10 w-10',
     },
   },
   defaultVariants: {

@@ -24,7 +24,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
         <div className="relative flex items-center">
           {startAdornment && (
-            <span className="pointer-events-none absolute left-md flex items-center text-muted-foreground">
+            <span className="pointer-events-none absolute left-sm flex items-center text-muted-foreground">
               {startAdornment}
             </span>
           )}
@@ -33,13 +33,13 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             aria-describedby={error || helperText ? descId : undefined}
             className={cn(
-              'flex h-10 w-full rounded-md border border-input bg-background px-md py-sm text-sm text-foreground',
+              'flex h-9 w-full rounded-md border border-input bg-background py-1.5 text-sm text-foreground',
               'placeholder:text-muted-foreground',
               'shadow-xs transition-[border-color,box-shadow] duration-150 hover:border-muted-foreground/40',
               'focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30',
               'disabled:cursor-not-allowed disabled:opacity-50',
-              startAdornment && 'pl-9',
-              endAdornment && 'pr-9',
+              startAdornment ? 'pl-9' : 'pl-sm',
+              endAdornment ? 'pr-9' : 'pr-sm',
               error &&
                 'border-destructive focus-visible:border-destructive focus-visible:ring-destructive/30',
               className
@@ -47,7 +47,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {...props}
           />
           {endAdornment && (
-            <span className="pointer-events-none absolute right-md flex items-center text-muted-foreground">
+            <span className="pointer-events-none absolute right-sm flex items-center text-muted-foreground">
               {endAdornment}
             </span>
           )}

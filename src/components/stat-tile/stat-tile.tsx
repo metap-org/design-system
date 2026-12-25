@@ -23,14 +23,14 @@ export const StatTile = React.forwardRef<HTMLDivElement, StatTileProps>(
       tone === 'danger'
         ? 'text-destructive'
         : tone === 'warning'
-          ? 'text-amber-600 dark:text-amber-500'
+          ? 'text-warning-ink'
           : tone === 'success'
-            ? 'text-success'
+            ? 'text-success-ink'
             : ''
     return (
       <Card ref={ref} className={className} {...props}>
         <CardContent className="p-4">
-          <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          <div className="text-xs font-medium text-muted-foreground">
             {label}
           </div>
           {loading ? (

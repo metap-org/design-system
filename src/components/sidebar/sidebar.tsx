@@ -93,7 +93,7 @@ export const SidebarGroup = React.forwardRef<HTMLDivElement, SidebarGroupProps>(
           collapsed ? (
             <div aria-hidden className="mx-2 my-1 border-t border-sidebar-border" />
           ) : (
-            <div className="px-2 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/70">
+            <div className="px-2 pb-1 pt-2 text-xs font-medium text-sidebar-foreground/80">
               {label}
             </div>
           )

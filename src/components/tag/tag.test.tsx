@@ -36,7 +36,7 @@ describe('Tag', () => {
 
   it('applies purple color', () => {
     const { container } = render(<Tag label="VIP" color="purple" />)
-    expect(container.firstChild).toHaveClass('bg-chart-2/10')
+    expect(container.firstChild).toHaveClass('bg-chart-5/10')
   })
 
   it('merges custom className', () => {
