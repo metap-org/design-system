@@ -25,7 +25,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           id={textareaId}
           aria-describedby={error || helperText ? descId : undefined}
           className={cn(
-            'flex min-h-[80px] w-full rounded-md border border-input bg-background px-md py-sm text-sm text-foreground',
+            'flex min-h-[80px] w-full rounded-md border border-input bg-background px-md py-sm text-sm max-sm:text-base text-foreground',
             'placeholder:text-muted-foreground',
             'shadow-xs transition-[border-color,box-shadow] duration-150 hover:border-muted-foreground/40',
             'focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30',

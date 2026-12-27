@@ -47,9 +47,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             id={inputId}
+            aria-invalid={error ? true : undefined}
             aria-describedby={error || helperText ? descId : undefined}
             className={cn(
-              'flex h-9 w-full rounded-md border border-input bg-background py-1.5 text-sm text-foreground',
+              'flex h-9 w-full rounded-md border border-input bg-background py-1.5 text-sm max-sm:text-base text-foreground',
               'placeholder:text-muted-foreground',
               'shadow-xs transition-[border-color,box-shadow] duration-150 hover:border-muted-foreground/40',
               'focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30',
