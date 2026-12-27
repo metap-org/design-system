@@ -6,6 +6,8 @@ Phiên bản theo [SemVer](https://semver.org/lang/vi/).
 
 ### Đổi
 
+- `Input`, `Textarea`, `NativeSelect` có chữ 16px trên điện thoại: dưới cỡ đó Safari của iPhone tự phóng to trang khi bấm vào ô.
+- `Input` có `error` thì có `aria-invalid`.
 - Nút đặt trong `endAdornment` của `Input` bấm được, chẳng hạn để hiện mật khẩu. Trước đây mọi thứ ở đó đều không nhận chuột.
 
 ## [0.2.0] - 2026-12-25

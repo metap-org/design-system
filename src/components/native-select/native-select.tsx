@@ -37,7 +37,7 @@ export function NativeSelect<T extends string = string>({
       value={value}
       onChange={(event) => onValueChange(event.target.value as T)}
       className={cn(
-        'w-full min-w-0 rounded-md border border-input bg-background text-sm text-foreground',
+        'w-full min-w-0 rounded-md border border-input bg-background text-sm max-sm:text-base text-foreground',
         'focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30',
         'disabled:cursor-not-allowed disabled:opacity-50',
         density === 'compact' ? 'h-8 px-2' : 'h-9 px-sm',
