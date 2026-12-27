@@ -2,6 +2,12 @@
 
 Phiên bản theo [SemVer](https://semver.org/lang/vi/).
 
+## Chưa phát hành
+
+### Đổi
+
+- Nút đặt trong `endAdornment` của `Input` bấm được, chẳng hạn để hiện mật khẩu. Trước đây mọi thứ ở đó đều không nhận chuột.
+
 ## [0.2.0] - 2026-12-25
 
 Bản đầu tiên có số phiên bản để nơi khác ghim. So với những gì đang dùng dưới tên 0.1.0:

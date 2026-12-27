@@ -6,6 +6,7 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   error?: string
   helperText?: string
   startAdornment?: React.ReactNode
+  /** Text or an icon at the right. A button in it can be pressed. */
   endAdornment?: React.ReactNode
   /** `compact` is 32 pixels high, for panels and tables. */
   density?: 'default' | 'compact'
@@ -63,7 +64,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {...props}
           />
           {endAdornment && (
-            <span className="pointer-events-none absolute right-sm flex items-center text-muted-foreground">
+            <span className="pointer-events-none absolute right-sm flex items-center text-muted-foreground [&_button]:pointer-events-auto">
               {endAdornment}
             </span>
           )}
