@@ -72,4 +72,13 @@ describe('Input', () => {
     expect(screen.getByLabelText('Width')).toHaveClass('h-8', 'pl-2', 'pr-9')
     expect(screen.getByLabelText('Width')).not.toHaveClass('h-9')
   })
+
+  it('lets a button in the end adornment be pressed', async () => {
+    let pressed = 0
+    render(<Input endAdornment={<button onClick={() => (pressed += 1)}>Show</button>} />)
+    const button = screen.getByRole('button', { name: 'Show' })
+    expect(button.parentElement).toHaveClass('[&_button]:pointer-events-auto')
+    await userEvent.click(button)
+    expect(pressed).toBe(1)
+  })
 })
